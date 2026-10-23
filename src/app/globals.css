@@ -1,0 +1,101 @@
+/* Language: CSS (Tailwind v4). Sanqo design tokens: burgundy #800020, gold #E5C76B and cream.
+   Contrast (WCAG): white on burgundy 10.8:1; burgundy-deep text on gold 9.4:1; gold on the
+   sidebar burgundy 6.0:1; muted text on cream 7.6:1. Gold is an accent and highlight colour —
+   never used for small text on white. Utility names "mint*" are kept for compatibility and now
+   resolve to the gold accent. */
+@import "tailwindcss";
+
+:root {
+  /* Sanqo brand */
+  --sanqo-burgundy-950: #33000c;   /* deepest: text on gold, overlays */
+  --sanqo-burgundy-900: #5c0017;   /* headings, sidebar */
+  --sanqo-burgundy-700: #800020;   /* primary brand colour and actions (white text 10.8:1) */
+  --sanqo-burgundy-600: #9b1b38;
+  --sanqo-gold-500: #d4b04a;
+  --sanqo-gold-400: #e5c76b;       /* accent */
+  --sanqo-gold-100: #f8efd2;       /* soft highlights */
+  --sanqo-cream-50: #fbf8f1;       /* page background */
+  --sanqo-cream-100: #f4eedf;
+
+  --background: var(--sanqo-cream-50);
+  --foreground: #2a1015;
+  --card: #ffffff;
+  --card-foreground: #2a1015;
+  --muted: #f4eee4;
+  --muted-foreground: #5f4b4f;  /* 7.6:1 on cream */
+  --border: #eadfd2;
+  --input: #d2c3b4;
+  --ring: var(--sanqo-burgundy-700);
+  --primary: var(--sanqo-burgundy-700);
+  --primary-foreground: #ffffff;
+  --accent: var(--sanqo-gold-400);
+  --accent-foreground: var(--sanqo-burgundy-950);
+  --destructive: #c4320a;
+  --destructive-foreground: #ffffff;
+  --success: #067647;
+  --warning: #a15c07;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-brand: var(--sanqo-burgundy-700);
+  --color-brand-dark: var(--sanqo-burgundy-900);
+  --color-brand-deep: var(--sanqo-burgundy-950);
+  --color-gold: var(--sanqo-gold-400);
+  --color-gold-strong: var(--sanqo-gold-500);
+  --color-gold-soft: var(--sanqo-gold-100);
+  /* Compatibility aliases (formerly mint): the gold accent */
+  --color-mint: var(--sanqo-gold-400);
+  --color-mint-strong: var(--sanqo-gold-500);
+  --color-mint-soft: var(--sanqo-gold-100);
+  --color-cream: var(--sanqo-cream-50);
+  --color-cream-deep: var(--sanqo-cream-100);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { border-color: var(--border); }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0.5rem; z-index: 100;
+  background: var(--sanqo-burgundy-900); color: #fff; padding: 0.5rem 1rem; border-radius: 0.5rem;
+}
+.skip-link:focus { left: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
